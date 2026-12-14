@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katja Čubrilović · Bioinformatics</title>
+  <meta name="description" content="Portfolio of Katja Čubrilović, bioinformatics student at UP FAMNIT, Koper, Slovenia. Interested in genomics, sequencing and biological data analysis.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f4faf7;
+      --text: #14231c;
+      --muted: #5b6b63;
+      --line: #dfece5;
+      --accent: #148a62;
+      --accent-2: #0f9fa8;
+      --accent-soft: #e3f4ec;
+      --radius: 14px;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .logo { font-family: var(--mono); font-weight: 500; color: var(--accent); }
+    .nav-links { display: flex; gap: 26px; font-size: 15px; color: var(--muted); }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Hero */
+    .hero { padding: 80px 0 72px; background: linear-gradient(180deg, var(--bg-soft), var(--bg)); }
+    .hero .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
+    .eyebrow {
+      font-family: var(--mono); font-size: 14px; color: var(--accent);
+      background: var(--accent-soft); display: inline-block; padding: 4px 12px; border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(38px, 6vw, 60px); line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 16px; }
+    h1 span { color: var(--accent); }
+    .subtitle { font-size: 19px; color: var(--muted); max-width: 520px; margin-bottom: 30px; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-weight: 500; font-size: 15px;
+      border: 1px solid var(--line); background: #fff; transition: all .2s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.primary:hover { background: #0f7352; color: #fff; }
+    .btn svg { width: 18px; height: 18px; fill: currentColor; }
+    #helix { width: 100%; max-width: 360px; height: 380px; justify-self: center; }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    section.alt { background: var(--bg-soft); }
+    .section-label { font-family: var(--mono); font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    h2 { font-size: 32px; letter-spacing: -0.01em; margin-bottom: 28px; }
+
+    .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; }
+    .about-text p { color: var(--muted); font-size: 17px; margin-bottom: 16px; }
+    .about-text strong { color: var(--text); }
+    .facts { list-style: none; display: grid; gap: 12px; }
+    .facts li {
+      display: flex; gap: 12px; align-items: flex-start;
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; font-size: 15px;
+    }
+    .facts .ico { font-size: 20px; line-height: 1.3; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card .ico { font-size: 26px; margin-bottom: 10px; }
+    .card h3 { font-size: 17px; margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .skill-box { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .skill-box h3 { font-size: 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag {
+      font-family: var(--mono); font-size: 14px; padding: 7px 14px; border-radius: 8px;
+      background: var(--accent-soft); color: #0d5f44; border: 1px solid #c8e8d9;
+    }
+    .tag.learning { background: #fff; color: var(--accent-2); border: 1px dashed var(--accent-2); }
+
+    .roadmap-note {
+      background: var(--accent-soft); border-left: 4px solid var(--accent);
+      padding: 14px 18px; border-radius: 8px; color: #0d5f44; margin-bottom: 24px; font-size: 15px;
+    }
+    .roadmap { list-style: none; display: grid; gap: 12px; }
+    .roadmap li {
+      display: grid; grid-template-columns: 28px 1fr auto; gap: 14px; align-items: start;
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px;
+    }
+    .check { width: 22px; height: 22px; border: 2px solid var(--line); border-radius: 6px; margin-top: 2px; }
+    .roadmap h3 { font-size: 16px; margin-bottom: 4px; }
+    .roadmap p { font-size: 14px; color: var(--muted); }
+    .status {
+      font-family: var(--mono); font-size: 12px; color: var(--muted);
+      border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; white-space: nowrap;
+    }
+
+    .edu {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px;
+      display: flex; gap: 20px; align-items: flex-start;
+    }
+    .edu .ico {
+      font-size: 28px; background: var(--accent-soft); width: 56px; height: 56px; flex-shrink: 0;
+      border-radius: 12px; display: grid; place-items: center;
+    }
+    .edu h3 { font-size: 18px; margin-bottom: 4px; }
+    .edu .meta { color: var(--muted); font-size: 15px; margin-bottom: 10px; }
+    .edu .status { display: inline-block; }
+
+    .contact { text-align: center; }
+    .contact p { color: var(--muted); font-size: 17px; max-width: 540px; margin: 0 auto 26px; }
+    .contact .buttons { justify-content: center; }
+
+    footer { border-top: 1px solid var(--line); padding: 26px 0; text-align: center; color: var(--muted); font-size: 14px; }
+    footer .mono { font-family: var(--mono); color: var(--accent); }
+
+    @media (max-width: 820px) {
+      .hero .wrap, .about-grid, .skills { grid-template-columns: 1fr; }
+      #helix { height: 220px; max-width: 260px; order: -1; }
+      .nav-links { display: none; }
+      .hero { padding: 48px 0 56px; }
+      section { padding: 56px 0; }
+      .roadmap li { grid-template-columns: 28px 1fr; }
+      .roadmap .status { grid-column: 2; justify-self: start; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">katja.bio</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#interests">Interests</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">&gt; ATGC · bioinformatics</div>
+      <h1>Hi, I'm <span>Katja Čubrilović</span></h1>
+      <p class="subtitle">A 21-year-old bioinformatics student from Banja Luka, now living and studying in Slovenia. Curious about genomics, sequencing and the data that turns DNA into biological insight.</p>
+      <div class="buttons">
+        <a class="btn primary" href="https://github.com/katjacubrilovic" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/katjacubrilovic/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn" href="mailto:katjacubrilovic@gmail.com">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6l8 5 8-5v2.24Z"/></svg>
+          Email
+        </a>
+      </div>
+    </div>
+    <svg id="helix" viewBox="0 0 300 380" aria-hidden="true"></svg>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <div class="section-label">// about me</div>
+      <h2>Biology, meet code.</h2>
+      <p>Hi there! 👋 I'm Katja, a <strong>21-year-old bioinformatics student</strong> from <strong>Banja Luka, Bosnia and Herzegovina</strong>. I'm currently living and studying in <strong>Slovenia</strong>, at the Faculty of Mathematics, Natural Sciences and Information Technologies (UP FAMNIT), University of Primorska in Koper.</p>
+      <p>I'm an active and curious person who loves to explore and try new things, and that's exactly what drew me to bioinformatics, where biology and programming meet. I'm especially fascinated by <strong>genetic research</strong>, and my goal is to learn how to take raw sequencing data and turn it into results that actually mean something biologically.</p>
+      <p>I have experience with <strong>online work</strong> and enjoy working remotely, but I'm just as excited about putting on a <strong>lab coat</strong> and working hands-on at a research institute.</p>
+    </div>
+    <ul class="facts">
+      <li><span class="ico">📍</span><span>From <strong>Banja Luka</strong>, living in <strong>Koper, Slovenia</strong></span></li>
+      <li><span class="ico">🧬</span><span>Interested in <strong>genomics, transcriptomics and NGS</strong> data analysis</span></li>
+      <li><span class="ico">📊</span><span>Passionate about <strong>data analysis, statistics and visualization</strong> of biological data</span></li>
+      <li><span class="ico">💻</span><span>Programming in <strong>Java, C, R, MATLAB, SQL and Bash</strong></span></li>
+      <li><span class="ico">🌍</span><span>Experienced in <strong>online work</strong> and comfortable working remotely</span></li>
+      <li><span class="ico">🥼</span><span>Open to <strong>remote roles, research institutes and lab work</strong></span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="interests" class="alt">
+  <div class="wrap">
+    <div class="section-label">// research interests</div>
+    <h2>What I'm curious about</h2>
+    <div class="cards">
+      <div class="card"><div class="ico">🧬</div><h3>Genomics</h3><p>Genome assembly, variant discovery (SNPs, indels), population genetics.</p></div>
+      <div class="card"><div class="ico">🔬</div><h3>Transcriptomics</h3><p>RNA-seq, differential gene expression, functional enrichment.</p></div>
+      <div class="card"><div class="ico">🧪</div><h3>Sequencing Technologies</h3><p>Illumina short reads, Nanopore &amp; PacBio long reads, quality control.</p></div>
+      <div class="card"><div class="ico">🩺</div><h3>Medical Genetics</h3><p>Disease-associated variants, annotation and interpretation.</p></div>
+      <div class="card"><div class="ico">📈</div><h3>Data Science in Biology</h3><p>Statistical modelling, machine learning on omics data, reproducible research.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-label">// skills</div>
+    <h2>Tech stack</h2>
+    <div class="skills">
+      <div class="skill-box">
+        <h3>💻 Programming languages</h3>
+        <div class="tags">
+          <span class="tag">Java</span>
+          <span class="tag">C</span>
+          <span class="tag">R</span>
+          <span class="tag">MATLAB</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Bash</span>
+        </div>
+      </div>
+      <div class="skill-box">
+        <h3>🌱 Currently learning</h3>
+        <div class="tags">
+          <span class="tag learning">Python</span>
+          <span class="tag learning">Linux</span>
+          <span class="tag learning">Git</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="alt">
+  <div class="wrap">
+    <div class="section-label">// projects</div>
+    <h2>Projects &amp; learning roadmap</h2>
+    <div class="roadmap-note">🌱 I'm at the beginning of my bioinformatics journey. My first projects are on their way, and this is what I'm working towards.</div>
+    <ul class="roadmap">
+      <li><span class="check"></span><div><h3>Sequence Analysis Toolkit</h3><p>Scripts for parsing FASTA/FASTQ files, computing GC content, finding ORFs and translating sequences.</p></div><span class="status">planned</span></li>
+      <li><span class="check"></span><div><h3>Sequencing Quality Control</h3><p>Running FastQC / MultiQC on public sequencing data and interpreting the reports.</p></div><span class="status">planned</span></li>
+      <li><span class="check"></span><div><h3>RNA-seq Differential Expression</h3><p>From raw reads to differentially expressed genes with Salmon and DESeq2.</p></div><span class="status">planned</span></li>
+      <li><span class="check"></span><div><h3>Variant Calling Workflow</h3><p>Alignment with BWA, processing with samtools and variant calling with GATK.</p></div><span class="status">planned</span></li>
+      <li><span class="check"></span><div><h3>Exploratory Analysis of Public Genomic Data</h3><p>PCA, clustering and visualization of datasets from NCBI GEO or 1000 Genomes.</p></div><span class="status">planned</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-label">// education</div>
+    <h2>Education</h2>
+    <div class="edu">
+      <div class="ico">🎓</div>
+      <div>
+        <h3>B.Sc. in Bioinformatics</h3>
+        <div class="meta">University of Primorska · Faculty of Mathematics, Natural Sciences and Information Technologies (UP FAMNIT) · Koper, Slovenia</div>
+        <span class="status">currently enrolled</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="alt contact">
+  <div class="wrap">
+    <div class="section-label">// contact</div>
+    <h2>Let's talk genomics</h2>
+    <p>Whether it's a research internship, a lab position at an institute or a remote role, I'd love to hear from you. Feel free to reach out!</p>
+    <div class="buttons">
+      <a class="btn primary" href="mailto:katjacubrilovic@gmail.com">✉️ katjacubrilovic@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/katjacubrilovic/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/katjacubrilovic" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Katja Čubrilović · <span class="mono">5'-ATGC…-3'</span></div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Animated DNA double helix
+  (function () {
+    const svg = document.getElementById("helix");
+    const NS = "http://www.w3.org/2000/svg";
+    const W = 300, H = 380, N = 18, cx = W / 2, amp = 90;
+    const step = (H - 40) / (N - 1);
+    const pairs = ["#148a62", "#0f9fa8", "#7bcfa8", "#4cb8c0"];
+    const rungs = [], dotsA = [], dotsB = [];
+
+    for (let i = 0; i < N; i++) {
+      const line = document.createElementNS(NS, "line");
+      line.setAttribute("stroke", "#cfe6db");
+      line.setAttribute("stroke-width", "2.5");
+      line.setAttribute("stroke-linecap", "round");
+      svg.appendChild(line);
+      rungs.push(line);
+      const a = document.createElementNS(NS, "circle");
+      const b = document.createElementNS(NS, "circle");
+      a.setAttribute("fill", pairs[i % 4]);
+      b.setAttribute("fill", pairs[(i + 2) % 4]);
+      svg.appendChild(a); svg.appendChild(b);
+      dotsA.push(a); dotsB.push(b);
+    }
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function draw(t) {
+      for (let i = 0; i < N; i++) {
+        const y = 20 + i * step;
+        const ph = i * 0.45 + t;
+        const xa = cx + amp * Math.sin(ph), xb = cx - amp * Math.sin(ph);
+        const za = Math.cos(ph);
+        rungs[i].setAttribute("x1", xa); rungs[i].setAttribute("y1", y);
+        rungs[i].setAttribute("x2", xb); rungs[i].setAttribute("y2", y);
+        dotsA[i].setAttribute("cx", xa); dotsA[i].setAttribute("cy", y);
+        dotsB[i].setAttribute("cx", xb); dotsB[i].setAttribute("cy", y);
+        dotsA[i].setAttribute("r", 7 + 3 * za);
+        dotsB[i].setAttribute("r", 7 - 3 * za);
+        dotsA[i].setAttribute("opacity", 0.65 + 0.35 * za);
+        dotsB[i].setAttribute("opacity", 0.65 - 0.35 * za);
+      }
+    }
+    if (reduce) { draw(0); return; }
+    (function loop(ts) { draw(ts / 1400); requestAnimationFrame(loop); })(0);
+  })();
+</script>
+</body>
+</html>
